@@ -55,11 +55,11 @@
     <circle cx="130" cy="184" r="112" fill="#a9c6ec" opacity=".09"
             stroke="#9aa9d6" stroke-width="1.4" stroke-opacity=".38"/>
     <!-- 深色衬环：浅色壁纸下虚线环仍可辨认 -->
-    <circle cx="130" cy="184" r="104" fill="none" stroke="#8e97c8" stroke-width="2.6" stroke-dasharray="3 11" opacity=".42"/>
-    <circle cx="130" cy="184" r="104" fill="none" stroke="url(#ringGrad)" stroke-width="1.3" stroke-dasharray="3 11" opacity=".75"/>
-    <circle class="halo-inner-ring" cx="130" cy="184" r="90" fill="none" stroke="#8e97c8" stroke-width="2.2" stroke-dasharray="1 15" opacity=".4"/>
-    <circle class="halo-inner-ring" cx="130" cy="184" r="90" fill="none" stroke="#cbbde8" stroke-width="1" stroke-dasharray="1 15" opacity=".55"/>
-    ${star(130, 80, 0.55, 0.5)}${star(130, 288, 0.5, 0.45)}${star(26, 184, 0.5, 0.45)}${star(234, 184, 0.5, 0.45)}
+    <circle cx="130" cy="184" r="104" fill="none" stroke="#6f7ab8" stroke-width="3.2" stroke-dasharray="3 11" opacity=".62"/>
+    <circle cx="130" cy="184" r="104" fill="none" stroke="url(#ringGrad)" stroke-width="1.6" stroke-dasharray="3 11" opacity=".9"/>
+    <circle class="halo-inner-ring" cx="130" cy="184" r="90" fill="none" stroke="#6f7ab8" stroke-width="2.8" stroke-dasharray="1 15" opacity=".6"/>
+    <circle class="halo-inner-ring" cx="130" cy="184" r="90" fill="none" stroke="#b6a9dd" stroke-width="1.3" stroke-dasharray="1 15" opacity=".75"/>
+    ${star(130, 80, 0.55, 0.7)}${star(130, 288, 0.5, 0.65)}${star(26, 184, 0.5, 0.65)}${star(234, 184, 0.5, 0.65)}
   </g>
 
   <g class="wing-glow">${wingPaths()}</g>
