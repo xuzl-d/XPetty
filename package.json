@@ -9,6 +9,9 @@
     "dev": "node scripts/start.js . --dev",
     "check": "node --check scripts/start.js && node --check src/main/main.js && node --check src/main/preload.js && node --check src/main/store.js && node --check src/renderer/bridge.js && node --check src/renderer/character.js && node --check src/renderer/dialogue.js && node --check src/renderer/state.js && node --check src/renderer/audio.js && node --check src/renderer/ui.js && node --check src/renderer/app.js",
     "dist": "bash scripts/package-mac.sh",
+    "dist:win": "electron-builder --win --x64",
+    "dist:win:portable": "electron-builder --win --x64 --config scripts/win-portable.json",
+    "dist:win:dir": "electron-builder --win --x64 --dir",
     "preview": "open src/renderer/index.html",
     "icons": "python3 scripts/make-icons.py"
   },
@@ -69,6 +72,27 @@
           "path": "/Applications"
         }
       ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "XPetty-${version}-win-${arch}-setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "XPetty",
+      "deleteAppDataOnUninstall": false
     }
   },
   "devDependencies": {

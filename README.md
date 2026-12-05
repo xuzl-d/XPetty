@@ -28,6 +28,18 @@ npm run dist
 
 应用未签名，本机新构建通常可以直接打开；如果从其他机器拷贝后被 Gatekeeper 拦住，右键点应用选「打开」，或在「系统设置 → 隐私与安全性」里点「仍要打开」。首次启用全局键盘监听仍需在「辅助功能」里授权终端。
 
+## 打包安装（Windows x64）
+
+```bash
+npm run dist:win           # NSIS 安装包：dist/XPetty-0.1.0-win-x64-setup.exe（约 210 MB）
+npm run dist:win:portable  # 免安装便携版：dist/XPetty-0.1.0-win-x64-portable.exe（约 553 MB）
+npm run dist:win:dir       # 仅解包目录，便于验证：dist/win-unpacked/
+```
+
+安装版会创建桌面和开始菜单快捷方式，安装目录可改；便携版双击即用、不写注册表。两者都只带 WebP 动画图集，`uiohook-napi` 的 Windows 原生模块（`win32-x64/uiohook-napi.node`）已随包解包，全局键盘监听在 Windows 上无需额外授权。应用未签名，首次运行若出现 SmartScreen 提示，选「更多信息 → 仍要运行」。
+
+打包走 electron-builder，`npmRebuild: false` 避免交叉编译时用 node-gyp 重编原生模块（直接用 npmmirror 的预编译文件）。在 macOS/Linux 上交叉构建需先清理沙箱注入的 `NODE_OPTIONS`、`CODEBUDDY_SAFE_DELETE_SANDBOX` 等环境变量；在 Windows 本机直接运行上述命令即可，无需清理。若要生成 Arm64 版，把脚本里的 `--x64` 改为 `--arm64`。
+
 ## 第一版功能
 
 **桌面形态**
@@ -85,7 +97,8 @@ XPetty/
 ├── scripts/
 │   ├── make-icons.py
 │   ├── build-animations.py # 视频抠绿幕 -> 逐帧 atlas -> PixiJS JSON + file:// 降级数据 JS
-│   └── package-mac.sh      # macOS arm64 打包：ditto + asar + hdiutil
+│   ├── package-mac.sh      # macOS arm64 打包：ditto + asar + hdiutil
+│   └── win-portable.json   # Windows 便携版打包配置（electron-builder 覆盖项）
 └── src/
     ├── main/
     │   ├── main.js         # 窗口 / 托盘 / IPC / 拖拽坐标计算 / 单实例
@@ -121,6 +134,6 @@ XPetty/
 
 - 目前六组动作是预渲染逐帧素材，不是实时骨骼绑定；新增动作需要生成或制作对应帧序列。情绪仍通过光环、粒子与气泡表达，后续可补表情帧。
 - macOS 下 Electron 的「鼠标穿透」开启后窗口不再接收任何鼠标事件，只能从托盘菜单关闭；Windows 尚可做更细的动态穿透，第一版统一用托盘开关。
-- 打包脚本目前只覆盖 macOS arm64；Windows / Intel Mac / 签名公证需要另外配置。
+- 打包脚本覆盖 macOS arm64 与 Windows x64（安装版 + 便携版）；Intel Mac、Windows Arm64、代码签名公证需要另外配置或证书。
 - 「开机自启」在未打包的开发模式下不生效，打包后由系统登录项接管。
 - 后续可扩展：多角色切换与换装、点击穿透的智能判定、成就与日记、跟随鼠标走动、桌面小游戏、系统级通知（当前是窗内人物气泡）、自定义台词包。

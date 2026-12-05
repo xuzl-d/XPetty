@@ -1,0 +1,12 @@
+{
+  "productName": "XPetty",
+  "npmRebuild": false,
+  "asarUnpack": [
+    "node_modules/uiohook-napi/**/*"
+  ],
+  "win": {
+    "target": "portable",
+    "icon": "assets/icon.ico",
+    "artifactName": "XPetty-${version}-win-${arch}-portable.${ext}"
+  }
+}
