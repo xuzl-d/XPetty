@@ -93,7 +93,7 @@ body { display: flex; align-items: flex-end; justify-content: center; }
 .moon-halo { z-index: 1; transition: transform .4s ease-out, opacity .4s ease; }
 .face-overlay { z-index: 3; }
 .halo-spin { transform-box: view-box; transform-origin: 130px 184px; animation: haloRotate 64s linear infinite; }
-.halo-spin circle:nth-child(3) { animation: haloRotate 88s linear infinite reverse; }
+.halo-inner-ring { animation: haloRotate 88s linear infinite reverse; }
 .wing-glow { animation: wingPulse 5s ease-in-out infinite; }
 .wing-right { animation-delay: -2.5s; }
 .float-star { animation: twinkle 3.4s ease-in-out infinite; }

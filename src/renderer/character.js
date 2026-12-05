@@ -19,7 +19,8 @@
   function star(x, y, size, opacity, fill) {
     return `<g class="float-star" transform="translate(${x} ${y}) scale(${size})" opacity="${opacity == null ? 1 : opacity}">
       <path d="M0 -10 Q2.4 -2.4 10 0 Q2.4 2.4 0 10 Q-2.4 2.4 -10 0 Q-2.4 -2.4 0 -10 Z"
-            fill="${fill || 'url(#starGold)'}" stroke="rgba(255,255,255,.5)" stroke-width="0.6"/>
+            fill="${fill || 'url(#starGold)'}" stroke="rgba(88,94,148,.6)" stroke-width="1.1"
+            stroke-linejoin="round" paint-order="stroke"/>
     </g>`;
   }
 
@@ -51,9 +52,13 @@
   </defs>
 
   <g class="halo-spin">
-    <circle cx="130" cy="184" r="112" fill="#a9c6ec" opacity=".09"/>
+    <circle cx="130" cy="184" r="112" fill="#a9c6ec" opacity=".09"
+            stroke="#9aa9d6" stroke-width="1.4" stroke-opacity=".38"/>
+    <!-- 深色衬环：浅色壁纸下虚线环仍可辨认 -->
+    <circle cx="130" cy="184" r="104" fill="none" stroke="#8e97c8" stroke-width="2.6" stroke-dasharray="3 11" opacity=".42"/>
     <circle cx="130" cy="184" r="104" fill="none" stroke="url(#ringGrad)" stroke-width="1.3" stroke-dasharray="3 11" opacity=".75"/>
-    <circle cx="130" cy="184" r="90" fill="none" stroke="#cbbde8" stroke-width="1" stroke-dasharray="1 15" opacity=".55"/>
+    <circle class="halo-inner-ring" cx="130" cy="184" r="90" fill="none" stroke="#8e97c8" stroke-width="2.2" stroke-dasharray="1 15" opacity=".4"/>
+    <circle class="halo-inner-ring" cx="130" cy="184" r="90" fill="none" stroke="#cbbde8" stroke-width="1" stroke-dasharray="1 15" opacity=".55"/>
     ${star(130, 80, 0.55, 0.5)}${star(130, 288, 0.5, 0.45)}${star(26, 184, 0.5, 0.45)}${star(234, 184, 0.5, 0.45)}
   </g>
 
@@ -61,12 +66,13 @@
   <g class="wing-glow wing-right" transform="translate(260 0) scale(-1 1)">${wingPaths()}</g>
 
   <g transform="translate(38 52)">
-    <path d="M0 -13 A13 13 0 1 0 13 0 A10 10 0 1 1 0 -13 Z" fill="#f6ecc9" opacity=".8"/>
+    <path d="M0 -13 A13 13 0 1 0 13 0 A10 10 0 1 1 0 -13 Z" fill="#f6ecc9"
+          stroke="#b09a5e" stroke-width="1.4" stroke-linejoin="round" opacity=".92"/>
   </g>
   ${star(214, 66, 0.7, 0.85)}${star(44, 250, 0.55, 0.7)}${star(220, 262, 0.45, 0.65)}
   ${star(70, 300, 0.4, 0.55, '#bcd8f7')}${star(192, 314, 0.5, 0.6, '#bcd8f7')}
-  <ellipse cx="52" cy="318" rx="3" ry="5" fill="#a9ccee" opacity=".55"/>
-  <ellipse cx="208" cy="326" rx="2.5" ry="4" fill="#a9ccee" opacity=".5"/>
+  <ellipse cx="52" cy="318" rx="3" ry="5" fill="#a9ccee" stroke="#8e97c8" stroke-width="1" opacity=".7"/>
+  <ellipse cx="208" cy="326" rx="2.5" ry="4" fill="#a9ccee" stroke="#8e97c8" stroke-width="1" opacity=".65"/>
 </svg>`;
   }
 
