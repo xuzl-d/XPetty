@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XPetty · 哥伦比娅</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <div id="world">
+
+      <!-- 说话气泡 -->
+      <div id="bubble" class="bubble" role="status" aria-live="polite">
+        <span id="bubble-text"></span>
+      </div>
+
+      <!-- 角色本体 -->
+      <div id="pet-figure" title="单击摸头 · 拖动移动 · 双击打开设置">
+        <div id="sleep-mark" class="sleep-mark" aria-hidden="true">z z z</div>
+      </div>
+
+      <!-- 悬停时出现的快捷操作 -->
+      <div id="quick-dock" class="quick-dock" aria-label="快捷操作">
+        <button class="dock-btn" data-action="pat" title="摸头"><span>摸头</span></button>
+        <button class="dock-btn" data-action="feed" title="喂食"><span>喂食</span></button>
+        <button class="dock-btn" data-action="play" title="玩耍"><span>玩耍</span></button>
+        <button class="dock-btn" data-action="rest" title="休息"><span>休息</span></button>
+      </div>
+
+      <!-- 底部状态胶囊 -->
+      <button id="stat-bar" class="stat-bar" title="点开状态与设置">
+        <div class="stat-head">
+          <span class="pet-name" id="bar-name">哥伦比娅</span>
+          <span class="pet-level" id="bar-level">初遇</span>
+          <span class="stat-chevron">›</span>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><i class="dot dot-mood"></i><div class="mini-track"><div class="mini-fill fill-mood" id="bar-mood"></div></div></div>
+          <div class="mini-stat"><i class="dot dot-hunger"></i><div class="mini-track"><div class="mini-fill fill-hunger" id="bar-hunger"></div></div></div>
+          <div class="mini-stat"><i class="dot dot-energy"></i><div class="mini-track"><div class="mini-fill fill-energy" id="bar-energy"></div></div></div>
+        </div>
+      </button>
+
+      <!-- 状态 / 设置面板 -->
+      <section id="panel" class="panel" aria-label="状态与设置">
+        <header class="panel-head">
+          <div class="panel-tabs">
+            <button class="tab active" data-tab="status">状态</button>
+            <button class="tab" data-tab="settings">设置</button>
+          </div>
+          <button id="panel-close" class="icon-btn" title="关闭">×</button>
+        </header>
+
+        <div class="tab-page active" data-page="status">
+          <div class="profile">
+            <div class="avatar">☾</div>
+            <div class="profile-text">
+              <div class="profile-name"><span id="profile-name">哥伦比娅</span><span class="element-tag" id="profile-element">水 / 月</span></div>
+              <div class="profile-title" id="profile-title">「少女」· 月之少女</div>
+            </div>
+          </div>
+
+          <div class="bond">
+            <div class="bond-row"><span>羁绊 · <b id="level-name">初遇</b></span><span id="affection-text">12 / 60</span></div>
+            <div class="bond-track"><div class="bond-fill" id="bond-fill"></div></div>
+          </div>
+
+          <div class="stat-rows">
+            <div class="stat-row"><span class="stat-label"><i class="dot dot-mood"></i>心情</span><div class="stat-track"><div class="stat-fill fill-mood" id="stat-mood"></div></div><b id="num-mood">78</b></div>
+            <div class="stat-row"><span class="stat-label"><i class="dot dot-hunger"></i>饱食</span><div class="stat-track"><div class="stat-fill fill-hunger" id="stat-hunger"></div></div><b id="num-hunger">72</b></div>
+            <div class="stat-row"><span class="stat-label"><i class="dot dot-energy"></i>精力</span><div class="stat-track"><div class="stat-fill fill-energy" id="stat-energy"></div></div><b id="num-energy">82</b></div>
+          </div>
+
+          <div class="action-grid">
+            <button class="action-btn" data-action="pat"><span>摸摸头</span><small>心情 +</small></button>
+            <button class="action-btn" data-action="feed"><span>喂食</span><small>饱食 +</small></button>
+            <button class="action-btn" data-action="play"><span>玩耍</span><small>心情 ++</small></button>
+            <button class="action-btn" data-action="rest"><span>休息</span><small>精力 +</small></button>
+          </div>
+
+          <div class="meta-row"><span id="meta-days">陪伴 0 天</span><span id="meta-interactions">互动 0 次</span></div>
+          <p class="bio" id="bio-text"></p>
+        </div>
+
+        <div class="tab-page" data-page="settings">
+          <div class="setting-block">
+            <div class="setting-title">主人身份</div>
+            <div class="identity-switch">
+              <button class="identity-btn active" data-identity="work">工作<small>会议 / 待办</small></button>
+              <button class="identity-btn" data-identity="student">学生<small>自习 / 备考</small></button>
+            </div>
+            <label class="switch-row"><span>贴心提醒<small>连续专注 1 小时温柔提醒</small></span><input type="checkbox" id="set-care"><i></i></label>
+            <div class="care-preview-row">
+              <select id="care-scene" aria-label="选择提醒场景"></select>
+              <button id="btn-care-preview" class="ghost-btn">预览</button>
+            </div>
+          </div>
+
+          <div class="setting-block">
+            <label class="slider-row"><span>大小</span><input type="range" id="set-scale" min="70" max="160" step="5"><b id="val-scale">100%</b></label>
+            <label class="slider-row"><span>不透明度</span><input type="range" id="set-opacity" min="55" max="100" step="5"><b id="val-opacity">100%</b></label>
+          </div>
+
+          <div class="setting-block switches">
+            <label class="switch-row"><span>窗口置顶</span><input type="checkbox" id="set-top"><i></i></label>
+            <label class="switch-row"><span>反馈音效</span><input type="checkbox" id="set-sound"><i></i></label>
+            <label class="switch-row"><span>显示状态条</span><input type="checkbox" id="set-stats"><i></i></label>
+            <label class="switch-row"><span>鼠标穿透<small>开启后只能从托盘操作</small></span><input type="checkbox" id="set-through"><i></i></label>
+            <label class="switch-row electron-only"><span>开机自启</span><input type="checkbox" id="set-autostart"><i></i></label>
+            <label class="switch-row mac-only"><span>显示 Dock 图标</span><input type="checkbox" id="set-dock"><i></i></label>
+          </div>
+
+          <div class="setting-block buttons">
+            <button class="ghost-btn" id="btn-hide">藏到托盘</button>
+            <button class="ghost-btn" id="btn-reset">重置养成数据</button>
+            <button class="ghost-btn danger" id="btn-quit">退出</button>
+          </div>
+
+          <p class="version" id="version-text">XPetty v0.1.0 · 第一版</p>
+        </div>
+      </section>
+
+      <!-- 右键菜单 -->
+      <div id="context-menu" class="context-menu" role="menu">
+        <button data-action="pat">摸摸头</button>
+        <button data-action="feed">喂食</button>
+        <button data-action="play">玩耍</button>
+        <button data-action="rest">休息一下</button>
+        <div class="menu-sep"></div>
+        <button data-action="open-panel">状态与设置</button>
+        <button data-action="hide">藏起来</button>
+      </div>
+
+      <div id="toast" class="toast"></div>
+    </div>
+  </div>
+
+  <div id="preview-badge" class="preview-badge">浏览器预览模式 · 运行 npm start 体验桌面常驻</div>
+
+  <script src="bridge.js"></script>
+  <script src="dialogue.js"></script>
+  <script src="state.js"></script>
+  <script src="audio.js"></script>
+  <script src="vendor/pixi.min.js"></script>
+  <!-- 动画数据以 JS 形式内联，浏览器 file:// 直开时也能加载（fetch JSON 会被 CORS 拦截） -->
+  <script src="animations/wave.data.js"></script>
+  <script src="animations/shake.data.js"></script>
+  <script src="animations/squat.data.js"></script>
+  <script src="animations/peek.data.js"></script>
+  <script src="animations/rest.data.js"></script>
+  <script src="animations/work.data.js"></script>
+  <script src="character.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

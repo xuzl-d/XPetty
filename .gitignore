@@ -1,0 +1,19 @@
+node_modules/
+dist/
+build/
+.DS_Store
+*.log
+npm-debug.log*
+__pycache__/
+*.pyc
+
+# 动画 PNG 图集：WebP 是运行时主路径，PNG 仅作不支持 WebP 时的兜底（单帧图集最大 89MB）
+src/renderer/animations/*.png
+
+# 动画生成源素材（视频 / GIF / 中间图），可用 scripts/build-animations.py 重新生成
+assets/animations/
+assets/columbina-source.png
+assets/columbina-wave.png
+
+# 本地工作记忆
+.workbuddy/

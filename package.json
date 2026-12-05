@@ -1,0 +1,82 @@
+{
+  "name": "xpetty",
+  "version": "0.1.0",
+  "private": true,
+  "description": "XPetty · 桌面端电子宠物（第一版）",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "node scripts/start.js .",
+    "dev": "node scripts/start.js . --dev",
+    "check": "node --check scripts/start.js && node --check src/main/main.js && node --check src/main/preload.js && node --check src/main/store.js && node --check src/renderer/bridge.js && node --check src/renderer/character.js && node --check src/renderer/dialogue.js && node --check src/renderer/state.js && node --check src/renderer/audio.js && node --check src/renderer/ui.js && node --check src/renderer/app.js",
+    "dist": "bash scripts/package-mac.sh",
+    "preview": "open src/renderer/index.html",
+    "icons": "python3 scripts/make-icons.py"
+  },
+  "keywords": [
+    "desktop-pet",
+    "electron",
+    "tamagotchi"
+  ],
+  "license": "MIT",
+  "build": {
+    "appId": "com.xpetty.columbina",
+    "productName": "XPetty",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!assets/animations/**",
+      "!assets/columbina-source.png",
+      "!assets/columbina-wave.png",
+      "!assets/columbina.png",
+      "!assets/preview.png",
+      "!src/renderer/animations/**/*.png",
+      "!node_modules/pixi.js/**",
+      "!scripts/**",
+      "!dist/**",
+      "!*.md",
+      "!.workbuddy/**"
+    ],
+    "asarUnpack": [
+      "node_modules/uiohook-napi/**/*"
+    ],
+    "npmRebuild": false,
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": "arm64"
+        }
+      ],
+      "icon": "assets/icon.icns",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "category": "public.app-category.entertainment"
+    },
+    "dmg": {
+      "title": "XPetty",
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "pixi.js": "^8.22.0",
+    "uiohook-napi": "^1.5.5"
+  }
+}
