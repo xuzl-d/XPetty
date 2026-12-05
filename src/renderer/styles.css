@@ -196,9 +196,12 @@ body { display: flex; align-items: flex-end; justify-content: center; }
   border: 1px solid var(--line); border-radius: 14px;
   background: var(--card-strong); border-color: rgba(126, 140, 196, .34);
   text-align: left; cursor: pointer; color: var(--ink);
-  transition: transform .18s ease;
+  /* 平时淡出；鼠标移到宠物上再浮现，移开后延时淡出，避免划过闪烁。 */
+  opacity: 0; pointer-events: none;
+  transition: opacity .22s ease .45s, transform .18s ease;
   z-index: 6;
 }
+#app:hover .stat-bar:not(.hidden) { opacity: 1; pointer-events: auto; transition-delay: 0s; }
 .stat-bar:hover { transform: translateX(-50%) translateY(-2px); }
 .stat-bar.hidden { opacity: 0; pointer-events: none; }
 .stat-head { display: flex; align-items: center; gap: 6px; height: 15px; }
