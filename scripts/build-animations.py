@@ -34,16 +34,38 @@ SEGMENTS = [
 ]
 
 
-def chroma_key(im: Image.Image) -> Image.Image:
-    """向量化绿幕抠图：四倍像素下逐像素 Python 循环会慢到不可用。"""
+def chroma_key(im: Image.Image, clear_head_arc: bool = False) -> Image.Image:
+    """向量化绿幕抠图：四倍像素下逐像素 Python 循环会慢到不可用。
+
+    clear_head_arc 用于 rest/work：这两段视频生成时在头顶两片羽翼之间
+    误生成了一层灰白薄雾拱形（本该是绿幕），把羽毛连成一片。该拱形不是
+    绿色，抠绿算法会完整保留。头位稳定时用固定椭圆遮罩整块清除（边界
+    羽化），只作用于羽翼内缘以内、头发上缘以上，不碰羽翼本身。
+    motion 段头位随姿态大幅移动，不能用固定遮罩，故不启用。
+    """
     arr = np.array(im.convert("RGB"), dtype=np.int16)
     r, g, b = arr[..., 0], arr[..., 1], arr[..., 2]
     green = np.maximum(0, g - np.maximum(r, b))
-    alpha = np.clip(255 - green * 3.2, 0, 255)
+    alpha = np.clip(255 - green * 3.2, 0, 255).astype(np.float32)
     # 绿色去溢，避免白裙边缘发绿
     g = np.minimum(g, np.maximum(r, b) + 8)
     # 生成服务在左上角的固定水印；该区域始终是纯绿背景
     alpha[:min(116, im.height), :min(172, im.width)] = 0
+
+    if clear_head_arc:
+        h, w = alpha.shape
+        yy, xx = np.mgrid[0:h, 0:w]
+        # 主拱形椭圆：中心(384,102) rx=92 ry=54，y<104 上半；0.86~1.0 羽化边界
+        cx, cy, rx, ry = 384, 102, 92, 54
+        d = np.sqrt(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2)
+        fade = np.clip((d - 0.86) / 0.14, 0, 1)
+        mask = np.where(yy < 104, fade, 1)
+        # 拱形中央凸起的小尖：中心(384,52) 小椭圆
+        d2 = np.sqrt(((xx - 384) / 26) ** 2 + ((yy - 52) / 18) ** 2)
+        fade2 = np.clip((d2 - 0.7) / 0.3, 0, 1)
+        mask = mask * np.where(yy < 70, fade2, 1)
+        alpha = alpha * mask
+
     out = np.dstack([
         arr[..., 0].astype(np.uint8),
         g.astype(np.uint8),
@@ -118,7 +140,9 @@ def main():
             source = all_frames[video_key]
             first = max(0, round(start * FPS) + skip)
             last = min(len(source), round(end * FPS))
-            frames = [chroma_key(Image.open(p)) for p in source[first:last]]
+            # rest/work 头位稳定，清除头顶羽翼间误生成的灰白薄雾；其余段不动。
+            clear_arc = video_key in ("rest", "work")
+            frames = [chroma_key(Image.open(p), clear_head_arc=clear_arc) for p in source[first:last]]
             if frames:
                 build_atlas(name, frames)
 
